@@ -1,0 +1,56 @@
+<div class="container">
+    <h1 *ngIf="loan.id == null">Crear préstamo</h1>
+    <h1 *ngIf="loan.id != null">Modificar préstamo</h1>
+
+    <form>
+        <mat-form-field>
+            <mat-label>Identificador</mat-label>
+            <input matInput placeholder="Identificador" [(ngModel)]="loan.id" name="id" disabled>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Nombre del cliente</mat-label>
+            <mat-select [(ngModel)]="loan.client" name="client" required>
+                <mat-option *ngFor="let c of clients" [value]="c"> {{c.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error>El nombre del cliente no puede estar vacío</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Nombre del juego</mat-label>
+            <mat-select [(ngModel)]="loan.game" name="game" required>
+                <mat-option *ngFor="let g of games" [value]="g"> {{g.title}}
+                </mat-option>
+            </mat-select>
+            <mat-error>El nombre del juego no puede estar vacío</mat-error>
+        </mat-form-field>
+
+        <div class = "flecha">
+        <mat-form-field>
+            <mat-label>Fecha de préstamo</mat-label>
+            <input matInput [matDatepicker]="loanPicker" [(ngModel)]="loan.dateIn"  name="dateIn"  [min] = "today" required>
+            <mat-datepicker-toggle matSuffix [for]="loanPicker"></mat-datepicker-toggle>
+            <mat-datepicker #loanPicker></mat-datepicker>
+            <mat-error>Campo obligatorio</mat-error>
+            
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Fecha de devolución</mat-label>
+            <input matInput [matDatepicker]="returnPicker" [(ngModel)]="loan.dateEnd"  name="dateEnd"  [min] = "loan.dateEnd" required>
+            <mat-datepicker-toggle matSuffix [for]="returnPicker"></mat-datepicker-toggle>
+            <mat-datepicker #returnPicker></mat-datepicker>
+            <mat-error>Campo obligatorio</mat-error>
+        </mat-form-field>
+        </div>
+        <div class = "error-fechas">
+            <mat-error *ngIf="errorFechas">{{ errorFechas }}</mat-error>
+        </div>
+    </form>
+
+    <div class="buttons">
+        <button mat-stroked-button (click)="onClose()">Cerrar</button>
+        <button mat-flat-button color="primary" (click)="onSave()">Guardar</button>
+    </div>
+</div>

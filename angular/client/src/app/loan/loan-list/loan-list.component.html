@@ -1,0 +1,95 @@
+<div class="container">
+
+    <h1>Listado de Prestamos</h1>
+
+    <div class="filters">
+        <form>
+            <mat-form-field>
+                <mat-label>Juego</mat-label>
+                <mat-select disableRipple [(ngModel)]="filterGame" name="game">
+                    <mat-option *ngFor="let game of games" [value]="game">{{game.title}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Cliente</mat-label>
+                <mat-select disableRipple [(ngModel)]="filterClient" name="client">
+                    <mat-option *ngFor="let client of clients" [value]="client">{{client.name}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Fecha de préstamo</mat-label>
+                <input 
+                    matInput 
+                    [matDatepicker]="picker"
+                    [(ngModel)]="filterDate"
+                    name="filterDate"
+                    placeholder="Selecciona una fecha"
+                />
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+
+        </form>
+
+
+        <div class="buttons">
+            <button mat-raised-button (click)="onCleanFilter()">Limpiar</button>
+            <button mat-raised-button (click)="onSearch()">Filtrar</button>
+        </div>
+    </div>
+
+    <div class="game-list">
+        <app-game-item *ngFor="let game of games; let i = index;" (click)="editGame(game)">
+        </app-game-item>
+    </div>
+
+
+    <mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="id">
+            <mat-header-cell *matHeaderCellDef> Identificador </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.id}}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="gameTitle">
+            <mat-header-cell *matHeaderCellDef> Juego de mesa </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.game.title}}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="clientName">
+            <mat-header-cell *matHeaderCellDef> Cliente </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.client.name}}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="dateIn">
+            <mat-header-cell *matHeaderCellDef> Fecha inicio</mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.dateIn | date: 'MM/dd/yyyy'}}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="dateEnd">
+            <mat-header-cell *matHeaderCellDef> Fecha finalización </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.dateEnd | date: 'MM/dd/yyyy'}}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+            <mat-header-cell *matHeaderCellDef></mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <button mat-icon-button color="accent" (click)="deleteLoan(element)">
+                    <mat-icon>clear</mat-icon>
+                </button>
+            </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+
+    <mat-paginator (page)="loadPage($event)" [pageSizeOptions]="[5,10,20]" [pageIndex]="pageNumber"
+        [pageSize]="pageSize" [length]=" totalElements" showFirstLastButtons></mat-paginator>
+
+    <div class="buttons">
+        <button mat-flat-button color="primary" (click)="createLoan()"> Nuevo préstamo </button>
+    </div>
+</div>
